@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boyzes fits</title>
+<meta name="claude:search" content="Men's fashion finder for Pakistan. Enter a budget and an occasion to get a full matching outfit, or browse t-shirts, shirts, jeans, kurtas, shoes, watches and perfumes from many brands with filters for budget, brand, size and colour. Dark streetwear look with a moving wall of brands with large moving lettering. Similar to a price comparison shop or outfit generator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Abdurrehman Ch">
+<meta name="description" content="Budget batao, fit banao. Full outfits and thousands of men's products from Pakistani brands in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">BOYZES <small>by ARC</small></a>
+  <nav aria-label="Main">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#shop" data-nav="shop">Shop</a>
+    <a href="#saved" data-nav="saved">Saved <b id="savedN">0</b></a>
+  </nav>
+</header>
+
+<main id="home">
+  <div class="mark" id="word" aria-hidden="true"></div>
+  <section class="hero">
+    <div class="lead"><h1>Budget batao, fit banao.</h1><p>Tell us where you are going and what you want to spend. We pick a full matching outfit from real stores.</p></div>
+    <form id="ctl">
+      <fieldset><legend>1. Where are you going?</legend><div class="pills" id="occ"></div></fieldset>
+      <div class="money">
+        <label for="budget">2. Your total budget</label>
+        <div class="amt"><span>Rs</span><input id="budget" type="text" inputmode="numeric" value="10,000" autocomplete="off"></div>
+        <input id="slide" type="range" min="3000" max="60000" step="500" value="10000" aria-label="Budget slider">
+        <div class="pills" id="quick"><button type="button" data-b="5000">5,000</button><button type="button" data-b="10000">10,000</button><button type="button" data-b="20000">20,000</button><button type="button" data-b="40000">40,000</button></div>
+      </div>
+      <button class="go" type="submit">Build my outfit</button>
+      <button class="btn" type="button" id="surprise">Not sure? Surprise me</button>
+      <details id="sizes"><summary>Style and my sizes <span id="szNote">(optional)</span></summary>
+        <div class="pills" id="sty"><button type="button" data-v="west">Western</button><button type="button" data-v="east">Eastern</button></div>
+        <div class="szs">
+          <label>Top or suit<select id="szTop"><option value="">Any</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+          <label>Waist<select id="szWaist"><option value="">Any</option><option>28</option><option>30</option><option>32</option><option>34</option><option>36</option><option>38</option></select></label>
+          <label>Shoe<select id="szShoe"><option value="">Any</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option></select></label>
+        </div></details>
+    </form>
+    <div class="look" aria-live="polite">
+      <div id="reels"></div>
+      <div id="sum"></div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="row"><h2>Kya chahiye?</h2><p>Just looking? Pick a category.</p></div><div id="cats"></div></section>
+
+  <section class="brands" aria-label="Brands">
+    <div class="row"><h2>Brands ka adda</h2><p id="brandNote"></p></div>
+    <div class="lane"><div class="run" id="run1"></div></div>
+    <div class="lane"><div class="run" id="run2"></div></div>
+  </section>
+
+  <section class="sec"><div class="row"><h2>Scene kya hai?</h2><p>Shop by occasion.</p></div><div id="panels"></div></section>
+
+  <section class="sec drops"><div class="row"><h2>Bachat scene</h2><a href="#shop" id="allSale">See all sale items</a></div><div class="rail" id="saleRail"></div></section>
+</main>
+
+<main id="shop" hidden>
+  <h1 class="vh">Shop</h1>
+  <div class="tabs" id="tabs" role="group" aria-label="Category"></div>
+  <div class="find"><input id="q" type="search" placeholder="Search: black hoodie, Casio, Outfitters" aria-label="Search products"><button type="button" class="btn" id="fBtn" aria-expanded="false" aria-controls="filters">Filters</button></div>
+  <div class="filters" id="filters">
+    <select id="fPrice" aria-label="Budget"><option value="">Any budget</option><option value="0-2000">Under Rs 2,000</option><option value="2000-4000">Rs 2,000 to 4,000</option><option value="4000-7000">Rs 4,000 to 7,000</option><option value="7000-12000">Rs 7,000 to 12,000</option><option value="12000-25000">Rs 12,000 to 25,000</option><option value="25000-9999999">Above Rs 25,000</option></select>
+    <select id="fBrand" aria-label="Brand"></select>
+    <select id="fOcc" aria-label="Occasion"></select>
+    <select id="fSize" aria-label="Size"></select>
+    <select id="fCol" aria-label="Colour"></select>
+    <select id="fSort" aria-label="Sort"><option value="">Mixed</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="off">Biggest discount</option></select>
+    <label class="chk"><input type="checkbox" id="fSale"> On sale</label>
+    <button type="button" id="clear">Clear</button>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <button type="button" class="more" id="more">Show more</button>
+</main>
+
+<main id="saved" hidden>
+  <h2>Meri list</h2>
+  <p id="savedMsg"></p>
+  <div id="fits"></div>
+  <div class="grid" id="savedGrid"></div>
+</main>
+
+<footer>
+  <p class="big" aria-hidden="true">BOYZES</p>
+  <p class="by">Designed and developed by <strong>Abdurrehman Ch</strong> (ARC)</p>
+  <p>You buy on the brand's own website. Prices, sizes and discounts come from the stores and can change, so check there before paying. Boyzes is independent and not connected to these brands.</p>
+  <p id="stamp"></p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dName"></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
